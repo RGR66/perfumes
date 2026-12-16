@@ -37,7 +37,7 @@
           <h1 class="text-base font-bold tracking-tight text-white leading-tight">AromaMatch RGR</h1>
           <span id="syncBadge" title="Sincronizado con Google Sheet" class="w-2 h-2 rounded-full bg-emerald-400"></span>
         </div>
-        <p class="text-[11px] text-cyan-400 font-medium leading-none" id="headerSub">Colección Activa • <span id="headerTotal">75</span> Perfumes</p>
+        <p class="text-[11px] text-cyan-400 font-medium leading-none" id="headerSub">Colección Activa • <span id="headerTotal">84</span> Perfumes</p>
       </div>
     </div>
     <div class="flex items-center gap-1.5">
@@ -116,11 +116,12 @@
       <div>
         <label class="block text-[11px] text-slate-400 mb-1.5 font-medium">¿A dónde vas o qué vas a hacer?</label>
         <select id="occasionSelect" onchange="applyFilters(true)" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 font-medium">
-          <option value="visita_padre">⭐ Visitar a mi padre Raúl (Prioridad Elegancia, Pulcritud & Respeto)</option>
-          <option value="oficina">💼 Oficina, Trabajo & Negocios (Formal / Firma)</option>
-          <option value="diario" selected>🌅 Diario, Paseo matutino, Mandados o Casa</option>
+          <option value="diario_casa" selected>🏡 Diario laboral en casa (Teletrabajo / Sacar a los perros)</option>
+          <option value="diario">🌅 Diario en la calle (Paseo, Compras o Mandados)</option>
+          <option value="oficina">💼 Oficina, Trabajo presencial & Negocios (Formal / Firma)</option>
+          <option value="visita_padre">⭐ Visitar a mi padre Raúl (Elegancia, Pulcritud & Respeto)</option>
           <option value="tardeo">🌆 Tardeo, Terrazas con amigos o Comidas casuales</option>
-          <option value="noche_fiesta">🌙 Noche, Citas especiales o Salir de copas / Pubs</option>
+          <option value="noche_fiesta">🌙 Noche, Citas especiales o Salir de copas / Fiesta</option>
           <option value="deporte">🏃 Gimnasio, Deporte o Calor Intenso</option>
           <option value="aire_libre_mar">🌊 Paseo marítimo abierto al mar / Brisa fuerte</option>
         </select>
@@ -131,10 +132,10 @@
         <div>
           <label class="block text-[11px] text-slate-400 mb-1 font-medium">Sensación Térmica / Estación</label>
           <select id="seasonSelect" onchange="applyFilters(true)" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 font-medium">
-            <option value="verano">☀️ Cálido / Verano (24°C - 32°C)</option>
-            <option value="primavera">🌸 Templado / Primavera (20°C - 24°C)</option>
-            <option value="otono" selected>🍂 Fresco Suave / Otoño (16°C - 20°C)</option>
-            <option value="invierno">❄️ Frío Intenso / Invierno (&lt; 15°C)</option>
+            <option value="verano">☀️ Cálido / Verano (≥ 24°C)</option>
+            <option value="primavera">🌸 Templado / Primavera (20°C - 23°C)</option>
+            <option value="otono">🍂 Fresco / Otoño (16°C - 19°C)</option>
+            <option value="invierno" selected>❄️ Frío / Invierno (≤ 15°C)</option>
           </select>
         </div>
 
@@ -305,8 +306,9 @@
           <div>
             <label class="block text-[10px] text-slate-400 mb-0.5">Motivo / Lugar</label>
             <select id="manualOccasionInput" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white">
-              <option value="💼 Oficina, Trabajo & Negocios">💼 Oficina / Trabajo</option>
-              <option value="🌅 Diario, Paseo matutino, Mandados o Casa">🌅 Diario / Casa</option>
+              <option value="🏡 Diario laboral en casa (Teletrabajo / Perros)">🏡 Diario laboral en casa</option>
+              <option value="💼 Oficina, Trabajo presencial & Negocios">💼 Oficina / Trabajo</option>
+              <option value="🌅 Diario en la calle (Paseo / Mandados)">🌅 Diario en la calle</option>
               <option value="⭐ Visitar a mi padre Raúl">⭐ Visitar a Raúl</option>
               <option value="🌆 Tardeo, Terrazas con amigos">🌆 Tardeo / Terraza</option>
               <option value="🌙 Noche, Citas o Copas">🌙 Noche / Fiesta</option>
@@ -347,7 +349,7 @@
       <div class="p-4 border-b border-slate-800 flex items-center justify-between">
         <div>
           <h3 class="text-base font-bold text-white">Catálogo Completo Activo</h3>
-          <p class="text-xs text-slate-400"><span id="catalogTotal">75</span> fragancias disponibles en tu colección</p>
+          <p class="text-xs text-slate-400"><span id="catalogTotal">84</span> fragancias disponibles en tu colección</p>
         </div>
         <button onclick="closeCatalogModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 flex items-center justify-center text-sm hover:bg-slate-700">✕</button>
       </div>
@@ -367,7 +369,7 @@
 
   <script>
     // Embedded Baseline Dataset
-    let PERFUMES = [{"id": 3, "brand": "Chanel", "name": "Bleu", "dupe": "Genave 149", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "Apenas dura 3 horas. Buena salida. Club de Nuit Blue Iconic dura mucho mas", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 5, "brand": "Hermes", "name": "Terre d' Hermes", "dupe": "Barrax 158", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "visita_padre", "tardeo"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 7, "brand": "Dior", "name": "Sauvage", "dupe": "Quiros 181", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 9, "brand": "Dior", "name": "Homme EDP", "dupe": "Layos 117", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "Este si que dura bastante en piel y proyecta. No importa repetir", "seasons": ["primavera", "verano", "otono", "invierno"], "times": ["tarde", "noche"], "occasions": ["tardeo", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 15, "brand": "Creed", "name": "Green Irish Tweed", "dupe": "No tengo el nombre de Aromas", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 21, "brand": "Davidoff", "name": "Cool Water (Aromas artesanales nº 1135)", "dupe": "1135", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 24, "brand": "Hugo Boss", "name": "Boss Bottled", "dupe": "Carvan nº 13", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 25, "brand": "Loewe", "name": "Esencia de Loewe", "dupe": "Carvan nº 14", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 26, "brand": "Ralph Lauren", "name": "Polo Blue", "dupe": "Carvan nº 18", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 27, "brand": "Ralph Lauren", "name": "Polo Blue", "dupe": "Carvan nº 18", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 28, "brand": "Abercrombie & Fitch", "name": "Fierce", "dupe": "Carvan nº 57", "cat": "CARAVAN", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 29, "brand": "Abercrombie & Fitch", "name": "Fierce", "dupe": "Carvan nº 57", "cat": "CARAVAN", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 30, "brand": "Donna Karan", "name": "Donna Karan New York DNKNY", "dupe": "Carvan nº 35", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 31, "brand": "Donna Karan", "name": "Donna Karan New York DNKNY", "dupe": "Carvan nº 35", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 32, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Carvan nº 15", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 33, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Carvan nº 66", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 34, "brand": "Paco Rabanne", "name": "One Million", "dupe": "Carvan nº 61", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 39, "brand": "Prada", "name": "L'Homme", "dupe": "Nº 5221", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "Huele muy muy similar al original", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 41, "brand": "Yves Saint Laurent", "name": "M7", "dupe": "Nº 5206", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 42, "brand": "Dolce & Gabbana", "name": "D&G Pour Homme", "dupe": "Nº 1", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "Me gusta. Es para otoño invierno. A diferencia de los otros aguanta en piel mas de 8 horas.", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 43, "brand": "Bvlgari", "name": "Man in Black", "dupe": "Nº 5300", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "Me gusta. Es para otoño invierno. A diferencia de los otros aguanta en piel mas de 8 horas.", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 44, "brand": "Dior", "name": "Dior Homme Parfum EDP 2025", "dupe": "Nº 5303", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 48, "brand": "Dior", "name": "Dior Homme Intense EDP", "dupe": "Bold Horizons Quiet Storm EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 49, "brand": "Yves Saint Laurent", "name": "Y EDP", "dupe": "Bold Horizons Electric Beat EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche"], "occasions": ["tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 50, "brand": "Tom Ford / Creed", "name": "Noir Extreme / Aventus", "dupe": "Bold Horizons Smoky Noir EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 51, "brand": "Bvlgari", "name": "Man in Black", "dupe": "Bold Horizons N/43 EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 52, "brand": "Yves Saint Laurent", "name": "L'Homme", "dupe": "Bold Horizons Silent Shadow", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 55, "brand": "Creed", "name": "Aventus", "dupe": "Vibrant Leather", "cat": "ZARA", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 56, "brand": "Emporio Armani", "name": "Stronger With You Intensely", "dupe": "Florencia", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 57, "brand": "Louis Vuitton", "name": "Imagination", "dupe": "Sunrise at the Red Sand Dunes", "cat": "ZARA", "comp": false, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 58, "brand": "Kilian", "name": "Angels'  Share", "dupe": "Sand Desert at Sunset", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 59, "brand": "Phylosykos", "name": "Dyptikos", "dupe": "Terra Profonda Black Fig & Basil", "cat": "ZARA", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 60, "brand": "Armani", "name": "Acqua di Gio", "dupe": "Lisboa", "cat": "ZARA", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 61, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Seoul", "cat": "ZARA", "comp": false, "repeat": true, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 62, "brand": "Le Labo", "name": "Santal 33", "dupe": "Energetically New York", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 63, "brand": "Louis Vuitton", "name": "Imagination", "dupe": "Sunrise at the Red Sand Dunes Intense", "cat": "ZARA", "comp": false, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 64, "brand": "Dior", "name": "Sauvage", "dupe": "Green Savage Winter", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono", "invierno"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 65, "brand": "Paco Rabanne", "name": "Invictus Victory", "dupe": "Blue Spirit Winter", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono", "invierno"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 66, "brand": "Tom Ford", "name": "Neroli Portofino", "dupe": "Amalfi Sunray", "cat": "ZARA", "comp": false, "repeat": false, "notes": "El perfil: Recrea la costa italiana con mandarina jugosa, bergamota y flor de naranjo con almizcle limpio.\n\nEn qué se parecen: Clava esa sensación de colonia italiana clásica de altísimo nivel, toallas blancas al sol y brisa mediterránea marina sin notas sintéticas punzantes.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 67, "brand": "Jo Malone London", "name": "Orange Blossom", "dupe": "Fleur d'Oranger", "cat": "ZARA", "comp": false, "repeat": false, "notes": "El perfil: Flor de azahar pura, néroli radiante e ylang-ylang sobre almizcle. Huele a pétalos de naranjo mojados por el rocío y jabón fino de barbería de lujo.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": true, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 68, "brand": "Byredo", "name": "Gypsy Water", "dupe": "Waterlily Tea Dress", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Menta fresca natural, bergamota verde y nenúfar sobre base limpia de ambroxan.\n\nEn qué se parecen: Comparte la atmósfera etérea, verde y relajante de Gypsy Water, sustituyendo las notas amaderadas de pino e incienso por un carácter más acuático y cristalino de mañana de primavera.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 69, "brand": "Mugler Cologne", "name": "Run Free", "dupe": "Elegantly Tokyo", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Flores blancas, jazmín fresco muy puro y la nota contemporánea de akigalawood (madera especiada/terrosa limpia).", "seasons": ["verano", "primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 77, "brand": "Emporio Armani", "name": "Stronger With You", "dupe": "El Him", "cat": "MERCADONA", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 79, "brand": "Mugler / Creed", "name": "Mugler Cologne / Original Vetiver", "dupe": "My Soul Virent", "cat": "MERCADONA", "comp": false, "repeat": false, "notes": "Inspiración Mugler Cologne (Come Together) y Creed Original Vetiver (cítrico limpio, neroli jabonoso, petit grain y vetiver verde). Colección My Soul.", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 82, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Lacura White", "cat": "ALDI", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 83, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Lacura White", "cat": "ALDI", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 86, "brand": "Hugo Boss", "name": "Boss Bottled", "dupe": "Boost", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 87, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Victory", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono", "invierno"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 88, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Victory", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono", "invierno"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo", "noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 89, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Acqua Fresh", "cat": "LIDL", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 90, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Acqua Fresh", "cat": "LIDL", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 93, "brand": "Creed", "name": "Aventus", "dupe": "Reebok - Blue Iconic", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 94, "brand": "Jean Paul Gaultier", "name": "Ultra Male", "dupe": "Nike - Ultra Blue", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 95, "brand": "Yves Saint Laurent", "name": "Kouros", "dupe": "Milton Lloyd - The Man Silver", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 96, "brand": "Creed / Montblanc / Channel / Dior", "name": "Aventus / Explorer / Bleu / Sauvage", "dupe": "Don Algodón - Eau de Parfum Hombre", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 97, "brand": "Channel", "name": "Bleu", "dupe": "Nike Gold Edition Man EDT", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 102, "brand": "Nautica", "name": "Voyage", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 103, "brand": "Nautica", "name": "Voyage", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 104, "brand": "Jaguar", "name": "Classic Black", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 105, "brand": "Prada", "name": "Prada L'Homme", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario", "visita_padre"], "father": true, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 106, "brand": "Davidoff", "name": "Cool Water", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 107, "brand": "Adolfo Dominguez", "name": "Agua Fresca", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 108, "brand": "Adolfo Dominguez", "name": "Vetiver Terra", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "visita_padre", "noche_fiesta"], "father": true, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 109, "brand": "Adolfo Dominguez", "name": "Citrus Cedro", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 110, "brand": "Calvin Klein", "name": "Eternity", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "diario"], "father": false, "vibe": "💼 Oficina, Pulcritud & Firma Elegante", "block": 2}, {"id": 114, "brand": "Parfums de Marly", "name": "Kalan", "dupe": "Afnan - Zimaya Red Carpet Paragon", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Kalan de Parfums de Marly es una fragancia de la familia olfativa Oriental Especiada para Hombres y Mujeres. Kalan se lanzó en 2019. La Nariz detrás de esta fragrancia es Celine Ripert. Las Notas de Salida son especias, naranja sanguina y pimienta negra; las Notas de Corazón son lavanda y flor de azahar del naranjo; las Notas de Fondo son notas amaderadas, musgo, sándalo blanco, haba tonka y ámbar.", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 115, "brand": "Orto Parisi", "name": "Megamare", "dupe": "Lattfafa - Atlas", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Atlas es una inspiración del famoso y costoso perfume Megamare de Orto Parisi. El creador del video señala que es un logro muy superior al intento anterior de la marca (Megara) y destaca que en el secado son casi indistinguibles, con la ventaja de que Atlas es seis veces más barato.Aroma a mar realista y salvaje: Sus notas principales incluyen acordes acuáticos y de sal, jazmín, calone, cedro del Atlas, almizcle y una enorme cantidad de ambroxan. No huele a una playa tropical, sino a un mar revuelto, acantilados, algas, y al puerto (el autor lo compara con el mar Cantábrico), brindando una sensación extremadamente limpia, fresca y envolvente.", "seasons": ["verano", "primavera"], "times": ["noche", "tarde"], "occasions": ["aire_libre_mar", "tardeo"], "father": false, "vibe": "🌊 Fresco Mediterráneo, Limpio & Diario", "block": 1}, {"id": 116, "brand": "Chanel", "name": "Bleu de Chanel EDP", "dupe": "Armaf - Club de Nuit Blue Iconic", "cat": "PERFUMES ARABES", "comp": false, "repeat": true, "notes": "Huele muy bien. Me gusta", "seasons": ["primavera", "verano", "otono"], "times": ["tarde", "noche", "manana"], "occasions": ["diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 119, "brand": "Rosendo Mateu", "name": "Nº 5 de Rosendo Mateu.", "dupe": "Maison Alhambra - Domino Essence", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Me duro todo el dia desde primera hora hasta la noche", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 120, "brand": "Maison Francis Kurkdjian", "name": "Baccarat Rouge 540", "dupe": "Armaf - Club de Nuit Untold", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 121, "brand": "Creed", "name": "Aventus", "dupe": "Armaf - Club de Nuit Intense Man Pure Parfum", "cat": "PERFUMES ARABES", "comp": false, "repeat": true, "notes": "No dura mucho en mi piel aunque nos gusta. 4 horas aprox sin reaplicar", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "diario", "tardeo"], "father": false, "vibe": "🌆 Tardeo, Magnético & Citas Casuales", "block": 3}, {"id": 123, "brand": "Orto Parisi", "name": "Terroni", "dupe": "Maison Alhambra - Terra", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 124, "brand": "Xerjoff", "name": "XJ 1861 Naxos", "dupe": "Rayhaan - Italia", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 126, "brand": "Jean Paul Gaultier", "name": "Ultra Male", "dupe": "Al Wattaniya - Attar AL Wesal", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "99% parecido con Ultra Male", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}, {"id": 127, "brand": "Kilian", "name": "Angels'  Share", "dupe": "Lattafa - AKhaltaat Al Arabia", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Inspirado pero no es un clon", "seasons": ["otono", "invierno"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)", "block": 4}];
+    let PERFUMES = [{"id": 3, "brand": "Chanel", "name": "Bleu", "dupe": "Genave 149", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "Apenas dura 3 horas. Buena salida. Club de Nuit Blue Iconic dura mucho mas", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "deporte"], "father": false, "vibe": "🔵 Azul Fresco Amaderado & Polivalente", "block": 3}, {"id": 5, "brand": "Hermes", "name": "Terre d' Hermes", "dupe": "Barrax 158", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["oficina", "visita_padre", "diario", "diario_casa", "aire_libre_mar"], "father": true, "vibe": "🌲 Amaderado Terroso, Clásico & Distinguido", "block": 2}, {"id": 7, "brand": "Dior", "name": "Sauvage", "dupe": "Quiros 181", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["tarde", "noche", "manana"], "occasions": ["tardeo", "noche_fiesta", "diario"], "father": false, "vibe": "⚡ Especiado Fresco & Llamativo (Salir / Tardeo)", "block": 3}, {"id": 9, "brand": "Dior", "name": "Homme EDP", "dupe": "Layos 117", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "Este si que dura bastante en piel y proyecta. No importa repetir", "seasons": ["invierno", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta"], "father": false, "vibe": "✨ Elegancia Cálida, Iris / Especias (Otoño e Invierno)", "block": 4}, {"id": 15, "brand": "Creed", "name": "Green Irish Tweed", "dupe": "No tengo el nombre de Aromas", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "aire_libre_mar"], "father": true, "vibe": "☘️ Verde Elegante, Fresco y Aristocrático", "block": 2}, {"id": 21, "brand": "Davidoff", "name": "Cool Water (Aromas artesanales nº 1135)", "dupe": "1135", "cat": "AROMAS ARTESANALES", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 24, "brand": "Hugo Boss", "name": "Boss Bottled", "dupe": "Carvan nº 13", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre"], "father": true, "vibe": "🍎 Amaderado Cálido & Confortable (Casa / Oficina / Frío)", "block": 2}, {"id": 25, "brand": "Loewe", "name": "Esencia de Loewe", "dupe": "Carvan nº 14", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["oficina", "visita_padre", "diario", "diario_casa", "aire_libre_mar"], "father": true, "vibe": "🌲 Amaderado Terroso, Clásico & Distinguido", "block": 2}, {"id": 26, "brand": "Ralph Lauren", "name": "Polo Blue", "dupe": "Carvan nº 18", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 27, "brand": "Ralph Lauren", "name": "Polo Blue", "dupe": "Carvan nº 18", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 28, "brand": "Abercrombie & Fitch", "name": "Fierce", "dupe": "Carvan nº 57", "cat": "CARAVAN", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["tardeo", "noche_fiesta", "diario", "oficina", "deporte"], "father": false, "vibe": "✨ Aromático Magnético & Imán de Cumplidos", "block": 3}, {"id": 29, "brand": "Abercrombie & Fitch", "name": "Fierce", "dupe": "Carvan nº 57", "cat": "CARAVAN", "comp": true, "repeat": true, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["tardeo", "noche_fiesta", "diario", "oficina", "deporte"], "father": false, "vibe": "✨ Aromático Magnético & Imán de Cumplidos", "block": 3}, {"id": 30, "brand": "Donna Karan", "name": "Donna Karan New York DNKNY", "dupe": "Carvan nº 35", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 31, "brand": "Donna Karan", "name": "Donna Karan New York DNKNY", "dupe": "Carvan nº 35", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 32, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Carvan nº 15", "cat": "CARAVAN", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 33, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Carvan nº 66", "cat": "CARAVAN", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["tardeo", "noche_fiesta", "diario", "deporte"], "father": false, "vibe": "🏆 Fresco Marino Dulce & Energético (Tardeo / Deporte)", "block": 3}, {"id": 41, "brand": "Yves Saint Laurent", "name": "M7", "dupe": "Nº 5206", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 43, "brand": "Bvlgari", "name": "Man in Black", "dupe": "Nº 5300", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "Me gusta. Es para otoño invierno. A diferencia de los otros aguanta en piel mas de 8 horas.", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 44, "brand": "Dior", "name": "Dior Homme Parfum EDP 2025", "dupe": "Nº 5303", "cat": "PERFUMARE", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 48, "brand": "Dior", "name": "Dior Homme Intense EDP", "dupe": "Bold Horizons Quiet Storm EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "visita_padre", "diario_casa"], "father": true, "vibe": "✨ Elegancia Cálida, Iris / Especias (Otoño e Invierno)", "block": 4}, {"id": 49, "brand": "Yves Saint Laurent", "name": "Y EDP", "dupe": "Bold Horizons Electric Beat EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "diario", "aire_libre_mar"], "father": false, "vibe": "🔵 Azul Intenso, Sofisticado & Magnético (Tardeo / Oficina)", "block": 3}, {"id": 50, "brand": "Tom Ford / Creed", "name": "Noir Extreme / Aventus", "dupe": "Bold Horizons Smoky Noir EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta", "tardeo"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 51, "brand": "Bvlgari", "name": "Man in Black", "dupe": "Bold Horizons N/43 EDP", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 52, "brand": "Yves Saint Laurent", "name": "L'Homme", "dupe": "Bold Horizons Silent Shadow", "cat": "LEFTIES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "oficina", "visita_padre", "diario", "deporte"], "father": true, "vibe": "🧥 Jengibre Suave & Cedro Limpio (Íntimo y Elegante)", "block": 2}, {"id": 55, "brand": "Creed", "name": "Aventus", "dupe": "Vibrant Leather", "cat": "ZARA", "comp": true, "repeat": true, "notes": "calidez amaderada con la intensidad del cuero. La bergamota y el limón iluminan la salida, mientras el bambú aporta frescura y el pachulí y el papiro dibujan una estela elegante, serena y con carácter.", "seasons": ["primavera", "otono", "verano", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta"], "father": false, "vibe": "💼 Elegante, Versátil & Cumplidos (Oficina / Tardeo)", "block": 3}, {"id": 56, "brand": "Emporio Armani", "name": "Stronger With You Intensely", "dupe": "Florencia", "cat": "ZARA", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta", "tardeo"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 57, "brand": "Louis Vuitton", "name": "Imagination", "dupe": "Sunrise at the Red Sand Dunes", "cat": "ZARA", "comp": false, "repeat": true, "notes": "Luminosidad cítrica de la fragancia original con una estela más cálida, profunda y envolvente. Inspirada en la intensidad de una puesta de sol dorada, revela la faceta más adictiva del bálsamo de abeto y el ládano. \nLa bergamota, el jengibre y la mandarina iluminan la salida, mientras un fondo de ámbar, flor de azahar y grosella negra envuelve la piel con una sensualidad elegante y duradera.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "tardeo", "aire_libre_mar"], "father": false, "vibe": "☀️ Cítrico Jabonoso, Limpio & Luminoso", "block": 1}, {"id": 58, "brand": "Kilian", "name": "Angels'  Share", "dupe": "Sand Desert at Sunset", "cat": "ZARA", "comp": false, "repeat": false, "notes": "calidez dorada de la vainilla y el ámbar envolviendo la piel como los últimos rayos de sol sobre las dunas. El incienso, la naranja y la canela despiertan los sentidos; el chocolate y el haba tonka aportan una dulzura profunda, mientras el cedro y el iris dejan una estela cálida y persistente.", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta", "tardeo"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 59, "brand": "Phylosykos", "name": "Dyptikos", "dupe": "Terra Profonda Black Fig & Basil", "cat": "ZARA", "comp": false, "repeat": true, "notes": "La frescura mineral del acorde de sal marina ilumina la dulzura verde del higo italiano, mientras las maderas rubias aportan una calidez natural y envolvente.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "aire_libre_mar"], "father": true, "vibe": "🌿 Higo Verde, Maderas Rubias & Calma Natural", "block": 1}, {"id": 60, "brand": "Phylosykos", "name": "Dyptikos", "dupe": "Terra Profonda Black Fig & Basil", "cat": "ZARA", "comp": false, "repeat": true, "notes": "La frescura mineral del acorde de sal marina ilumina la dulzura verde del higo italiano, mientras las maderas rubias aportan una calidez natural y envolvente.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "aire_libre_mar"], "father": true, "vibe": "🌿 Higo Verde, Maderas Rubias & Calma Natural", "block": 1}, {"id": 61, "brand": "Armani", "name": "Acqua di Gio", "dupe": "Lisboa", "cat": "ZARA", "comp": false, "repeat": true, "notes": "El frescor de la brisa atlántica y la luz de Lisboa inspiran una fragancia de elegancia espontánea. Su carácter urbano y luminoso evoca avenidas abiertas, encuentros inesperados y el placer de dejarse llevar por la ciudad. Una presencia fresca y refinada que aporta distinción al día a día", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 62, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Seoul", "cat": "ZARA", "comp": false, "repeat": true, "notes": "fragancia limpia y dinámica, donde la frescura adquiere una expresión urbana y sofisticada. Evoca la energía de sus calles y la libertad de descubrir la ciudad con soltura", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["tardeo", "noche_fiesta", "diario", "deporte"], "father": false, "vibe": "🏆 Fresco Marino Dulce & Energético (Tardeo / Deporte)", "block": 3}, {"id": 63, "brand": "Le Labo", "name": "Santal 33", "dupe": "Energetically New York", "cat": "ZARA", "comp": false, "repeat": false, "notes": "El cardamomo aporta una frescura especiada y vibrante que se equilibra con la elegancia luminosa del jazmín. El sándalo introduce una calidez envolvente y estructurada, creando una composición con carácter, moderna y sofisticada.", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre"], "father": true, "vibe": "🪵 Sándalo Cremoso & Moderno (Confortable en Frío/Oficina)", "block": 2}, {"id": 64, "brand": "Louis Vuitton", "name": "Imagination", "dupe": "Sunrise at the Red Sand Dunes Intense", "cat": "ZARA", "comp": false, "repeat": true, "notes": "La bergamota, el jengibre y la mandarina iluminan la piel, mientras el bálsamo de abeto, el ládano y el ámbar evocan la arena aún tibia.", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "diario", "aire_libre_mar"], "father": false, "vibe": "🌅 Cítrico Ámbar Envolvente (Templado / Tardeo / Oficina)", "block": 2}, {"id": 65, "brand": "Dior", "name": "Sauvage", "dupe": "Green Savage Winter", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Green Savage Winter combina una frescura vibrante con la calidez envolvente de las maderas", "seasons": ["invierno", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["diario", "tardeo", "noche_fiesta", "aire_libre_mar"], "father": false, "vibe": "❄️ Aromático Amaderado de Invierno (Calle / Tardeo)", "block": 3}, {"id": 66, "brand": "Paco Rabanne", "name": "Invictus Victory", "dupe": "Blue Spirit Winter", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Blue Spirit Winter revela un carácter más intenso, especiado y nocturno.", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 67, "brand": "Tom Ford", "name": "Neroli Portofino", "dupe": "Amalfi Sunray", "cat": "ZARA", "comp": false, "repeat": false, "notes": "El perfil: Recrea la costa italiana con mandarina jugosa, bergamota y flor de naranjo con almizcle limpio.\n\nEn qué se parecen: Clava esa sensación de colonia italiana clásica de altísimo nivel, toallas blancas al sol y brisa mediterránea marina sin notas sintéticas punzantes.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 68, "brand": "Jo Malone London", "name": "Orange Blossom", "dupe": "Fleur d'Oranger", "cat": "ZARA", "comp": false, "repeat": false, "notes": "El perfil: Flor de azahar pura, néroli radiante e ylang-ylang sobre almizcle. Huele a pétalos de naranjo mojados por el rocío y jabón fino de barbería de lujo.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "deporte"], "father": true, "vibe": "🧼 Neroli Jabonoso, Flores Blancas & Pulcritud", "block": 1}, {"id": 69, "brand": "Byredo", "name": "Gypsy Water", "dupe": "Waterlily Tea Dress", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Menta fresca natural, bergamota verde y nenúfar sobre base limpia de ambroxan.\n\nEn qué se parecen: Comparte la atmósfera etérea, verde y relajante de Gypsy Water, sustituyendo las notas amaderadas de pino e incienso por un carácter más acuático y cristalino de mañana de primavera.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 70, "brand": "Mugler Cologne", "name": "Run Free", "dupe": "Elegantly Tokyo", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Flores blancas, jazmín fresco muy puro y la nota contemporánea de akigalawood (madera especiada/terrosa limpia).", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "deporte"], "father": true, "vibe": "🧼 Neroli Jabonoso, Flores Blancas & Pulcritud", "block": 1}, {"id": 71, "brand": "Yves Saint Laurent", "name": "La Nuit de L'Homme", "dupe": "For Him Black Edition Edt", "cat": "ZARA", "comp": false, "repeat": false, "notes": "contraste cálido y sofisticado donde la nuez moscada aporta una energía especiada y vibrante, mientras el azahar ilumina la composición con una suavidad elegante. El cedro añade profundidad y textura amaderada, dejando una estela envolvente, moderna y duradera.", "seasons": ["invierno", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "diario_casa"], "father": false, "vibe": "✨ Elegancia Cálida, Iris / Especias (Otoño e Invierno)", "block": 4}, {"id": 72, "brand": "Creed", "name": "Aventus / Virgin Island Water", "dupe": "Vibrant Leather Bogoss Coco Suede Edp", "cat": "ZARA", "comp": true, "repeat": false, "notes": "La piña aporta una jugosidad brillante que se mezcla con la frescura mineral de la sal marina, mientras el sándalo construye una base cremosa\ny seca, con una textura que recuerda al ante cálido sobre la piel.", "seasons": ["verano", "primavera"], "times": ["tarde", "noche", "manana"], "occasions": ["tardeo", "noche_fiesta", "aire_libre_mar"], "father": false, "vibe": "🍍 Tropical Elegante & Tardeo (Piña / Sándalo)", "block": 3}, {"id": 73, "brand": "Mancera", "name": "French Riviera (estilo)", "dupe": "Acqua Della Fontana", "cat": "ZARA", "comp": false, "repeat": false, "notes": "La frescura luminosa de las fuentes romanas y el movimiento eterno del agua recorriendo la ciudad. Bergamota y neroli aportan un brillo cítrico y elegante, mientras las notas minerales y verdes evocan la pureza del agua sobre la piedra caliente. Una fragancia\nlimpia, sofisticada y atemporal inspirada en la energía vibrante de Roma.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar", "oficina"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 74, "brand": "Yves Saint Laurent / Versace", "name": "Y EDT / Dylan Blue", "dupe": "Blue Temptation Edp", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Blue Temptation destaca por su carácter intenso y envolvente, con notas especiadas, cítricas y ambaradas que aportan profundidad y sofisticación.", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "diario", "aire_libre_mar"], "father": false, "vibe": "🔵 Azul Intenso, Sofisticado & Magnético (Tardeo / Oficina)", "block": 3}, {"id": 75, "brand": "Yves Saint Laurent", "name": "Y Eau Fraîche", "dupe": "Blue Temptation Fresh Edp", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Blue Temptation Fresh ofrece una visión más ligera y luminosa, donde los acordes cítricos, aromáticos y amaderados\ncrean una sensación fresca, moderna y dinámica.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "tardeo"], "father": false, "vibe": "💧 Cítrico Luminoso & Dinámico (Calor / Diario)", "block": 1}, {"id": 76, "brand": "Diptyque", "name": "Philosykos", "dupe": "Luce Di Toscana Italian Fig & Wood Parfum", "cat": "ZARA", "comp": false, "repeat": false, "notes": "Una mañana bañada por el sol. Caminos rodeados de cipreses, conversaciones pausadas y la certeza de que la belleza también se encuentra en los momentos más sencillos. El limón Primofiore aporta una frescura luminosa que envuelve el higo italiano, mientras las maderas rubias crean un fondo limpio, moderno y sereno.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "aire_libre_mar"], "father": true, "vibe": "🌿 Higo Verde, Maderas Rubias & Calma Natural", "block": 1}, {"id": 82, "brand": "Emporio Armani", "name": "Stronger With You", "dupe": "El Him", "cat": "MERCADONA", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["manana", "tarde", "noche"], "occasions": ["diario_casa", "diario", "tardeo", "noche_fiesta"], "father": false, "vibe": "🍂 Dulce Suave & Acogedor para Frío", "block": 4}, {"id": 84, "brand": "Mugler / Creed", "name": "Mugler Cologne / Original Vetiver", "dupe": "My Soul Virent", "cat": "MERCADONA", "comp": false, "repeat": false, "notes": "Inspiración Mugler Cologne (Come Together) y Creed Original Vetiver (cítrico limpio, neroli jabonoso, petit grain y vetiver verde). Colección My Soul.", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre", "deporte"], "father": true, "vibe": "🧼 Neroli Jabonoso, Flores Blancas & Pulcritud", "block": 1}, {"id": 85, "brand": "Phylosykos", "name": "Dyptikos", "dupe": "Verdant", "cat": "MERCADONA", "comp": false, "repeat": false, "notes": "Su nota protagonista es la hoja de higuera, combinada con higo frutal, cítricos (como limón y pomelo) y un fondo amaderado y ligeramente cremoso de cedro o nuez verde. Evoca el aroma natural de la naturaleza en verano.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte"], "father": false, "vibe": "🌿 Higo Verde, Maderas Rubias & Calma Natural", "block": 1}, {"id": 88, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Lacura White", "cat": "ALDI", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 89, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Lacura White", "cat": "ALDI", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 92, "brand": "Hugo Boss", "name": "Boss Bottled", "dupe": "Boost", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "visita_padre"], "father": true, "vibe": "🍎 Amaderado Cálido & Confortable (Casa / Oficina / Frío)", "block": 2}, {"id": 93, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Victory", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 94, "brand": "Paco Rabanne", "name": "Invictus", "dupe": "Victory", "cat": "LIDL", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 95, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Acqua Fresh", "cat": "LIDL", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 96, "brand": "Giorgio Armani", "name": "Acqua di Gio", "dupe": "Acqua Fresh", "cat": "LIDL", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 99, "brand": "Creed", "name": "Aventus", "dupe": "Reebok - Blue Iconic", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta"], "father": false, "vibe": "🌆 Versátil con ADN Aventus (Salir / Tardeo / Oficina)", "block": 3}, {"id": 100, "brand": "Jean Paul Gaultier", "name": "Ultra Male", "dupe": "Nike - Ultra Blue", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 101, "brand": "Yves Saint Laurent", "name": "Kouros", "dupe": "Milton Lloyd - The Man Silver", "cat": "DUPES VARIOS", "comp": false, "repeat": true, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario", "aire_libre_mar"], "father": false, "vibe": "🦁 Clásico Potente & Aromático (Mejor en Exteriores)", "block": 2}, {"id": 102, "brand": "Creed / Montblanc / Channel / Dior", "name": "Aventus / Explorer / Bleu / Sauvage", "dupe": "Don Algodón - Eau de Parfum Hombre", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta"], "father": false, "vibe": "🌆 Versátil con ADN Aventus (Salir / Tardeo / Oficina)", "block": 3}, {"id": 103, "brand": "Channel", "name": "Bleu", "dupe": "Nike Gold Edition Man EDT", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["diario", "oficina", "tardeo", "deporte"], "father": false, "vibe": "🔵 Azul Fresco Amaderado & Polivalente", "block": 3}, {"id": 104, "brand": "Dolce & Gabanna", "name": "Light Blue woman (de mujer)", "dupe": "Pharma Nº 9", "cat": "DUPES VARIOS", "comp": false, "repeat": false, "notes": "La tenia mi mujer y no le gustaba. Usar como ambientador solo en cas. Huele a citricos y sobre todo tomillo", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa"], "father": false, "vibe": "🏡 Exclusivo de Casa / Cómodo y Suave", "block": 0}, {"id": 109, "brand": "Nautica", "name": "Voyage", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 110, "brand": "Nautica", "name": "Voyage", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 111, "brand": "Jaguar", "name": "Classic Black", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina"], "father": false, "vibe": "🌿 Amaderado Suave & Confortable para Diario / Frío", "block": 2}, {"id": 112, "brand": "Prada", "name": "Prada L'Homme", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["invierno", "otono", "primavera", "verano"], "times": ["manana", "tarde"], "occasions": ["oficina", "visita_padre", "diario_casa", "diario", "deporte"], "father": true, "vibe": "👔 Pulcritud Absoluta, Iris Jabonoso & Elegancia Limpia", "block": 2}, {"id": 113, "brand": "Davidoff", "name": "Cool Water", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar"], "father": false, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 114, "brand": "Adolfo Dominguez", "name": "Agua Fresca", "dupe": "", "cat": "ORIGINALES", "comp": true, "repeat": true, "notes": "", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "deporte", "aire_libre_mar", "oficina"], "father": true, "vibe": "🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)", "block": 1}, {"id": 115, "brand": "Adolfo Dominguez", "name": "Vetiver Terra", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono", "primavera"], "times": ["manana", "tarde"], "occasions": ["oficina", "visita_padre", "diario", "diario_casa", "aire_libre_mar"], "father": true, "vibe": "🌲 Amaderado Terroso, Clásico & Distinguido", "block": 2}, {"id": 116, "brand": "Adolfo Dominguez", "name": "Citrus Cedro", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": true, "notes": "", "seasons": ["verano", "primavera", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "deporte"], "father": false, "vibe": "🍋 Cítrico Amaderado Limpio & Natural", "block": 1}, {"id": 117, "brand": "Calvin Klein", "name": "Eternity", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": true, "notes": "", "seasons": ["primavera", "otono", "verano"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "diario", "oficina", "deporte"], "father": false, "vibe": "🌿 Aromático Limpio Clásico (Entretiempo / Diario)", "block": 2}, {"id": 118, "brand": "Puig", "name": "Azur (de mujer)", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "La tenia mi mujer y no le gustaba. Usar como ambientador solo en cas", "seasons": ["primavera", "verano", "otono"], "times": ["manana", "tarde"], "occasions": ["diario_casa"], "father": false, "vibe": "🏡 Exclusivo de Casa / Cómodo y Suave", "block": 0}, {"id": 119, "brand": "Violet", "name": "Flor de Mayo (de mujer)", "dupe": "", "cat": "ORIGINALES", "comp": false, "repeat": false, "notes": "La tenia mi mujer y no le gustaba. Usar como ambientador solo en cas. Huele a violetas", "seasons": ["primavera", "otono", "invierno"], "times": ["manana", "tarde"], "occasions": ["diario_casa"], "father": false, "vibe": "🏡 Exclusivo de Casa / Cómodo y Suave", "block": 0}, {"id": 122, "brand": "Parfums de Marly", "name": "Kalan", "dupe": "Afnan - Zimaya Red Carpet Paragon", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Kalan de Parfums de Marly es una fragancia de la familia olfativa Oriental Especiada para Hombres y Mujeres. Kalan se lanzó en 2019. La Nariz detrás de esta fragrancia es Celine Ripert. Las Notas de Salida son especias, naranja sanguina y pimienta negra; las Notas de Corazón son lavanda y flor de azahar del naranjo; las Notas de Fondo son notas amaderadas, musgo, sándalo blanco, haba tonka y ámbar.", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 123, "brand": "Orto Parisi", "name": "Megamare", "dupe": "Lattfafa - Atlas", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Atlas es una inspiración del famoso y costoso perfume Megamare de Orto Parisi. El creador del video señala que es un logro muy superior al intento anterior de la marca (Megara) y destaca que en el secado son casi indistinguibles, con la ventaja de que Atlas es seis veces más barato.Aroma a mar realista y salvaje: Sus notas principales incluyen acordes acuáticos y de sal, jazmín, calone, cedro del Atlas, almizcle y una enorme cantidad de ambroxan. No huele a una playa tropical, sino a un mar revuelto, acantilados, algas, y al puerto (el autor lo compara con el mar Cantábrico), brindando una sensación extremadamente limpia, fresca y envolvente.", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["aire_libre_mar"], "father": false, "vibe": "🌊 Marino Extremo & Salino (Solo Espacios Abiertos)", "block": 1}, {"id": 124, "brand": "Chanel", "name": "Bleu de Chanel EDP", "dupe": "Armaf - Club de Nuit Blue Iconic", "cat": "PERFUMES ARABES", "comp": false, "repeat": true, "notes": "Huele muy bien. Me gusta", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["manana", "tarde", "noche"], "occasions": ["oficina", "tardeo", "noche_fiesta", "diario", "aire_libre_mar"], "father": false, "vibe": "🔵 Azul Intenso, Sofisticado & Magnético (Tardeo / Oficina)", "block": 3}, {"id": 127, "brand": "Rosendo Mateu", "name": "Nº 5 de Rosendo Mateu.", "dupe": "Maison Alhambra - Domino Essence", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Me duro todo el dia desde primera hora hasta la noche", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 128, "brand": "Maison Francis Kurkdjian", "name": "Baccarat Rouge 540", "dupe": "Armaf - Club de Nuit Untold", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta", "tardeo"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 129, "brand": "Creed", "name": "Aventus", "dupe": "Armaf - Club de Nuit Intense Man Pure Parfum", "cat": "PERFUMES ARABES", "comp": false, "repeat": true, "notes": "No dura mucho en mi piel aunque nos gusta. 4 horas aprox sin reaplicar", "seasons": ["primavera", "otono", "invierno", "verano"], "times": ["tarde", "noche", "manana"], "occasions": ["tardeo", "noche_fiesta", "oficina"], "father": false, "vibe": "👑 Potente, Ahumado & Imán de Cumplidos (Salir / Tardeo)", "block": 3}, {"id": 131, "brand": "Orto Parisi", "name": "Terroni", "dupe": "Maison Alhambra - Terra", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🌙 Invierno Intenso, Especiado / Ambarado & Noche", "block": 4}, {"id": 132, "brand": "Xerjoff", "name": "XJ 1861 Naxos", "dupe": "Rayhaan - Italia", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta", "tardeo"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 134, "brand": "Bvlgari", "name": "Tygar", "dupe": "Afnan - Turathi Blue", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Creo que es una falsificacion. Huele igual pero mas alcoholico de salida y no dura nada", "seasons": ["verano", "primavera"], "times": ["manana", "tarde"], "occasions": ["diario_casa", "deporte", "diario"], "father": false, "vibe": "🍊 Pomelo Fresco Ligero (Casa / Paseos Cortos / Calor)", "block": 1}, {"id": 135, "brand": "Jean Paul Gaultier", "name": "Ultra Male", "dupe": "Al Wattaniya - Attar AL Wesal", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "99% parecido con Ultra Male", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}, {"id": 136, "brand": "Kilian", "name": "Angels'  Share", "dupe": "Lattafa - AKhaltaat Al Arabia", "cat": "PERFUMES ARABES", "comp": false, "repeat": false, "notes": "Inspirado pero no es un clon", "seasons": ["invierno", "otono"], "times": ["noche", "tarde"], "occasions": ["noche_fiesta"], "father": false, "vibe": "🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)", "block": 4}];
 
     const SHEET_ID = '1GuN26NIvz_LV_j0k7B_eoixOGbXSjVtWt6_s-DI-nhs';
     let currentSelection = null;
@@ -426,8 +428,9 @@
       localStorage.removeItem('perfumes_remote_cache_v2');
       localStorage.removeItem('perfumes_remote_cache_v3');
       localStorage.removeItem('perfumes_remote_cache_v4');
+      localStorage.removeItem('perfumes_remote_cache_v5');
 
-      const cached = localStorage.getItem('perfumes_remote_cache_v5');
+      const cached = localStorage.getItem('perfumes_remote_cache_v6');
       if (cached) {
         try {
           const parsed = JSON.parse(cached);
@@ -665,7 +668,7 @@
         const combined = `${val1} ${val2} ${val3}`.toLowerCase();
         const isComp = ['fierce', 'vibrant leather', 'voyage', "prada l'homme", 'agua fresca'].some(k => combined.includes(k));
         const isRepeat = (colBColor === 'FF00FF00'); // Directly from your green color in the legend!
-        const { seasons, times, occasions, isFather, vibe, block } = classifyFragrance(val1, val2, val3);
+        const { seasons, times, occasions, isFather, vibe, block } = classifyFragrance(val1, val2, val3, val9);
 
         parsedPerfumes.push({
           id: rNum,
@@ -752,7 +755,7 @@
 
             const isComp = ['fierce', 'vibrant leather', 'voyage', "prada l'homme", 'agua fresca'].some(k => combined.includes(k));
             const isRepeat = ['polo blue', 'fierce', 'dnkny', 'carvan nº 15', 'vibrant leather', 'sunrise', 'terra profonda', 'lisboa', 'seoul', 'acqua fresh', 'voyage', "prada l'homme", 'agua fresca', 'eternity', 'blue iconic', 'intense man pure parfum'].some(k => combined.includes(k));
-            const { seasons, times, occasions, isFather, vibe, block } = classifyFragrance(val1, val2, val3);
+            const { seasons, times, occasions, isFather, vibe, block } = classifyFragrance(val1, val2, val3, val9);
 
             newPerfumes.push({
               id: i + 2,
@@ -775,7 +778,7 @@
 
         if (newPerfumes.length >= 60) {
           PERFUMES = newPerfumes;
-          localStorage.setItem('perfumes_remote_cache_v5', JSON.stringify(newPerfumes));
+          localStorage.setItem('perfumes_remote_cache_v6', JSON.stringify(newPerfumes));
           updateTotalsUI();
           badge.className = "w-2 h-2 rounded-full bg-emerald-400";
           if (manual) {
@@ -802,80 +805,403 @@
       }
     }
 
-    function classifyFragrance(brand, name, dupe) {
+    function classifyFragrance(brand, name, dupe, notes = '') {
       const full = `${brand} ${name} ${dupe}`.toLowerCase();
-      let seasons = [];
-      let times = [];
-      let occasions = [];
-      let isFather = false;
+      const notesLow = (notes || '').toLowerCase();
+      const has = (...keys) => keys.some(k => full.includes(k));
 
-      const fatherKeys = ["esencia", "caravan 14", "carvan nº 14", "prada", "5221", "vetiver terra", "quiet storm", "silent shadow", "virent", "mugler cologne", "fleur d'oranger", "elegantly tokyo", "terre", "barrax", "green irish"];
-      if (fatherKeys.some(k => full.includes(k))) isFather = true;
+      // 0. SOLO EN CASA / AMBIENTADOR (Notas "solo en cas" o "(de mujer)")
+      if (has('(de mujer)', 'pharma nº 9', 'pharma n° 9', 'azur', 'flor de mayo') || notesLow.includes('solo en cas')) {
+        const seasons = has('flor de mayo') ? ['primavera', 'otono', 'invierno'] : ['primavera', 'verano', 'otono'];
+        return {
+          seasons,
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa'],
+          isFather: false,
+          vibe: '🏡 Exclusivo de Casa / Cómodo y Suave',
+          block: 0
+        };
+      }
 
-      if (["amalfi sunray", "neroli portofino", "fleur d'oranger", "orange blossom", "waterlily tea dress", "gypsy water", "elegantly tokyo", "run free", "cool water", "voyage", "acqua di gio", "citrus cedro", "acqua fresh", "agua fresca", "lacura", "lisboa", "dkny", "dnkny", "caravan 35", "carvan nº 35", "don algodon", "don algodón", "bambu", "diptyque", "dyptikos", "terra profonda", "philosykos", "phylosykos", "caravan 15", "carvan nº 15", "caravan 18", "carvan nº 18", "polo blue", "1135"].some(k => full.includes(k))) {
-        seasons.push('verano', 'primavera');
-        times.push('manana', 'tarde');
-        occasions.push('diario', 'deporte', 'aire_libre_mar');
-        if (['terra profonda', 'citrus cedro', 'elegantly tokyo', 'amalfi sunray', 'agua fresca', 'don algodon', 'don algodón', 'lisboa'].some(k => full.includes(k))) {
-          occasions.push('oficina');
-          seasons.push('otono');
+      // 1. HEAVY NIGHT / COLD / BOOZY / SPICY / AMBER / SWEET BOMBS
+      if (has('terroni', 'alhambra - terra', 'kalan', 'red carpet', 'domino essence', 'rosendo mateu', 'm7', '5206', 'dior homme parfum', '5303', 'man in black', '5300', 'n/43')) {
+        return {
+          seasons: ['invierno', 'otono'],
+          times: ['noche', 'tarde'],
+          occasions: ['noche_fiesta'],
+          isFather: false,
+          vibe: '🌙 Invierno Intenso, Especiado / Ambarado & Noche',
+          block: 4
+        };
+      }
+
+      if (has("angels'", 'sand desert', 'khaltaat', 'naxos', 'rayhaan - italia', 'stronger with you intensely', 'florencia', 'ultra male', 'attar al wesal', 'ultra blue', 'blue spirit winter', 'invictus victory', 'baccarat', 'untold', 'noir extreme', 'smoky noir', 'one million', 'carvan nº 61', 'caravan 61')) {
+        const occ = has('florencia', 'sand desert', 'naxos', 'rayhaan - italia', 'untold', 'smoky noir')
+          ? ['noche_fiesta', 'tardeo']
+          : ['noche_fiesta'];
+        return {
+          seasons: ['invierno', 'otono'],
+          times: ['noche', 'tarde'],
+          occasions: occ,
+          isFather: false,
+          vibe: '🔥 Dulce, Cálido & Seductor (Frío / Noche / Fiesta)',
+          block: 4
+        };
+      }
+
+      if (has('el him', 'stronger with you')) {
+        return {
+          seasons: ['invierno', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['diario_casa', 'diario', 'tardeo', 'noche_fiesta'],
+          isFather: false,
+          vibe: '🍂 Dulce Suave & Acogedor para Frío',
+          block: 4
+        };
+      }
+
+      // Iris / Warm Spicy Elegant (Dior Homme Intense/EDP, La Nuit)
+      if (has('dior homme intense', 'quiet storm', 'layos', 'homme edp', 'la nuit', 'for him black')) {
+        const isFather = has('quiet storm');
+        const occ = ['oficina', 'tardeo', 'noche_fiesta'];
+        if (isFather) occ.push('visita_padre', 'diario_casa');
+        if (has('la nuit', 'for him black')) occ.push('diario_casa');
+        return {
+          seasons: ['invierno', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: occ,
+          isFather,
+          vibe: '✨ Elegancia Cálida, Iris / Especias (Otoño e Invierno)',
+          block: 4
+        };
+      }
+
+      // 2. AVENTUS DNA (Salir, Tardeo, Oficina, Noche — NUNCA estar por casa)
+      if (has('bogoss', 'coco suede', 'virgin island')) {
+        return {
+          seasons: ['verano', 'primavera'],
+          times: ['tarde', 'noche', 'manana'],
+          occasions: ['tardeo', 'noche_fiesta', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '🍍 Tropical Elegante & Tardeo (Piña / Sándalo)',
+          block: 3
+        };
+      }
+
+      if (has('club de nuit intense', 'vibrant leather', 'reebok', 'don algodon', 'don algodón', 'aventus')) {
+        if (has('club de nuit intense')) {
+          return {
+            seasons: ['primavera', 'otono', 'invierno', 'verano'],
+            times: ['tarde', 'noche', 'manana'],
+            occasions: ['tardeo', 'noche_fiesta', 'oficina'],
+            isFather: false,
+            vibe: '👑 Potente, Ahumado & Imán de Cumplidos (Salir / Tardeo)',
+            block: 3
+          };
+        } else if (has('vibrant leather')) {
+          return {
+            seasons: ['primavera', 'otono', 'verano', 'invierno'],
+            times: ['manana', 'tarde', 'noche'],
+            occasions: ['oficina', 'tardeo', 'noche_fiesta'],
+            isFather: false,
+            vibe: '💼 Elegante, Versátil & Cumplidos (Oficina / Tardeo)',
+            block: 3
+          };
+        } else {
+          return {
+            seasons: ['primavera', 'otono', 'invierno'],
+            times: ['manana', 'tarde', 'noche'],
+            occasions: ['oficina', 'tardeo', 'noche_fiesta'],
+            isFather: false,
+            vibe: '🌆 Versátil con ADN Aventus (Salir / Tardeo / Oficina)',
+            block: 3
+          };
         }
       }
 
-      if (['prada', 'vetiver terra', 'esencia', 'carvan nº 14', 'quiet storm', 'silent shadow', 'eternity', 'virent', 'mugler', 'santal', 'energetically', 'sunrise', 'red sand dunes', 'vibrant leather', 'aventus', 'd&g pour homme', 'dolce', 'boss bottled', 'boost', 'caravan 13', 'carvan nº 13', 'the man silver', 'classic black', '5221', '5201', '5303', 'elegantly tokyo', 'terre', 'barrax', 'green irish'].some(k => full.includes(k))) {
-        seasons.push('primavera', 'otono', 'invierno');
-        if (['virent', 'mugler', 'sunrise', 'vibrant', 'eternity', 'elegantly tokyo', 'green irish'].some(k => full.includes(k))) seasons.push('verano');
-        times.push('manana', 'tarde');
-        occasions.push('oficina', 'diario');
-        if (isFather) occasions.push('visita_padre');
+      // 3. MEGAMARE / ATLAS (Nuclear Marine — ONLY open sea air warm)
+      if (has('atlas', 'megamare')) {
+        return {
+          seasons: ['verano', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['aire_libre_mar'],
+          isFather: false,
+          vibe: '🌊 Marino Extremo & Salino (Solo Espacios Abiertos)',
+          block: 1
+        };
       }
 
-      if (['fierce', 'caravan 57', 'carvan nº 57', 'green savage', 'sauvage', 'quiros', 'blue iconic', 'bleu', 'genave', 'electric beat', 'club de nuit intense', 'reebok', 'invictus', 'caravan 66', 'carvan nº 66', 'seoul', 'nike gold', 'terre', 'barrax', 'layos', 'homme edp'].some(k => full.includes(k))) {
-        seasons.push('primavera', 'verano', 'otono');
-        if (['layos', 'homme edp', 'terre', 'barrax', 'green savage'].some(k => full.includes(k))) seasons.push('invierno');
-        times.push('tarde', 'noche');
-        if (['bleu', 'genave', 'sauvage', 'quiros', 'reebok', 'blue iconic', 'seoul', 'invictus', 'fierce'].some(k => full.includes(k))) {
-          times.push('manana');
-          occasions.push('diario');
-        }
-        occasions.push('tardeo');
+      // 4. WARM / WOODY / CLEAN INDOOR & EXECUTIVE (Ideal Invierno/Otoño + Casa/Oficina)
+      if (has('boss bottled', 'carvan nº 13', 'caravan 13', 'boost')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'visita_padre'],
+          isFather: true,
+          vibe: '🍎 Amaderado Cálido & Confortable (Casa / Oficina / Frío)',
+          block: 2
+        };
       }
 
-      if (['blue spirit', 'victory', 'dior homme parfum', 'layos', 'homme edp', 'm7', '5206', 'man in black', 'n/43', '5300', 'angels', 'sand desert', 'khaltaat', 'ultra male', 'ultra blue', 'attar al wesal', 'stronger with you', 'florencia', 'el him', 'noir extreme', 'smoky noir', 'kalan', 'red carpet', 'domino', 'rosendo', 'baccarat', 'untold', 'one million', 'caravan 61', 'carvan nº 61', 'naxos', 'italia', 'terroni', 'terra', 'atlas', 'megamare'].some(k => full.includes(k))) {
-        seasons.push('otono', 'invierno');
-        times.push('noche', 'tarde');
-        occasions.push('noche_fiesta');
-        if (['atlas', 'megamare'].some(k => full.includes(k))) {
-          seasons = ['verano', 'primavera'];
-          occasions = ['aire_libre_mar', 'tardeo'];
-        }
+      if (has('santal 33', 'energetically')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'visita_padre'],
+          isFather: true,
+          vibe: '🪵 Sándalo Cremoso & Moderno (Confortable en Frío/Oficina)',
+          block: 2
+        };
       }
 
-      if (seasons.length === 0) seasons = ['primavera', 'verano', 'otono'];
-      if (times.length === 0) times = ['manana', 'tarde'];
-      if (occasions.length === 0) occasions = ['diario', 'oficina'];
-
-      let vibe = '🌊 Fresco Mediterráneo, Limpio & Diario';
-      let block = 1;
-
-      if (['blue spirit', 'victory', '5303', 'layos', 'homme edp', 'm7', '5206', 'man in black', 'n/43', '5300', 'angels', 'sand desert', 'khaltaat', 'ultra male', 'ultra blue', 'attar al wesal', 'stronger with you', 'florencia', 'el him', 'noir extreme', 'smoky noir', 'kalan', 'red carpet', 'domino', 'rosendo', 'baccarat', 'untold', 'one million', 'caravan 61', 'carvan nº 61', 'naxos', 'italia', 'terroni', 'terra'].some(k => full.includes(k))) {
-        vibe = '🌙 Noche, Frío & Sensualidad (Dulce / Especiado / Ambarado)';
-        block = 4;
-      } else if (['fierce', 'caravan 57', 'carvan nº 57', 'green savage', 'sauvage', 'quiros', 'blue iconic', 'bleu', 'genave', 'electric beat', 'club de nuit intense', 'reebok', 'invictus', 'caravan 66', 'carvan nº 66', 'seoul', 'nike gold'].some(k => full.includes(k))) {
-        vibe = '🌆 Tardeo, Magnético & Citas Casuales';
-        block = 3;
-      } else if (['prada', 'vetiver terra', 'esencia', 'carvan nº 14', 'quiet storm', 'silent shadow', 'eternity', 'virent', 'mugler', 'santal', 'energetically', 'sunrise', 'red sand dunes', 'vibrant leather', 'aventus', 'd&g pour homme', 'dolce', 'boss bottled', 'boost', 'caravan 13', 'carvan nº 13', 'the man silver', 'classic black', '5221', '5201', 'elegantly tokyo', 'terre', 'barrax', 'green irish'].some(k => full.includes(k))) {
-        vibe = '💼 Oficina, Pulcritud & Firma Elegante';
-        block = 2;
+      if (has('vetiver terra', 'terre', 'barrax', 'esencia de loewe', 'carvan nº 14', 'caravan 14')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['oficina', 'visita_padre', 'diario', 'diario_casa', 'aire_libre_mar'],
+          isFather: true,
+          vibe: '🌲 Amaderado Terroso, Clásico & Distinguido',
+          block: 2
+        };
       }
 
+      if (has("prada l'homme", 'prada', '5221')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera', 'verano'],
+          times: ['manana', 'tarde'],
+          occasions: ['oficina', 'visita_padre', 'diario_casa', 'diario', 'deporte'],
+          isFather: true,
+          vibe: '👔 Pulcritud Absoluta, Iris Jabonoso & Elegancia Limpia',
+          block: 2
+        };
+      }
+
+      if (has('silent shadow', "yves saint laurent l'homme", "l'homme")) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'oficina', 'visita_padre', 'diario', 'deporte'],
+          isFather: true,
+          vibe: '🧥 Jengibre Suave & Cedro Limpio (Íntimo y Elegante)',
+          block: 2
+        };
+      }
+
+      if (has('classic black', 'jaguar')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina'],
+          isFather: false,
+          vibe: '🌿 Amaderado Suave & Confortable para Diario / Frío',
+          block: 2
+        };
+      }
+
+      if (has('the man silver', 'kouros')) {
+        return {
+          seasons: ['invierno', 'otono', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '🦁 Clásico Potente & Aromático (Mejor en Exteriores)',
+          block: 2
+        };
+      }
+
+      if (has('eternity')) {
+        return {
+          seasons: ['primavera', 'otono', 'verano'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'deporte'],
+          isFather: false,
+          vibe: '🌿 Aromático Limpio Clásico (Entretiempo / Diario)',
+          block: 2
+        };
+      }
+
+      // 5. VERSATILE BLUES / TARDEO / GOING OUT
+      if (has('green savage winter')) {
+        return {
+          seasons: ['invierno', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['diario', 'tardeo', 'noche_fiesta', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '❄️ Aromático Amaderado de Invierno (Calle / Tardeo)',
+          block: 3
+        };
+      }
+
+      if (has('blue temptation fresh', 'eau fraîche', 'eau fraiche')) {
+        return {
+          seasons: ['verano', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'deporte', 'tardeo'],
+          isFather: false,
+          vibe: '💧 Cítrico Luminoso & Dinámico (Calor / Diario)',
+          block: 1
+        };
+      }
+
+      if (has('club de nuit blue iconic', 'blue temptation edp', 'electric beat', 'dylan blue', 'y edp')) {
+        return {
+          seasons: ['primavera', 'otono', 'invierno', 'verano'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['oficina', 'tardeo', 'noche_fiesta', 'diario', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '🔵 Azul Intenso, Sofisticado & Magnético (Tardeo / Oficina)',
+          block: 3
+        };
+      }
+
+      if (has('genave', 'nike gold', 'bleu')) {
+        const occ = has('genave')
+          ? ['diario_casa', 'diario', 'oficina', 'deporte']
+          : ['diario', 'oficina', 'tardeo', 'deporte'];
+        return {
+          seasons: ['primavera', 'otono', 'invierno'],
+          times: ['manana', 'tarde'],
+          occasions: occ,
+          isFather: false,
+          vibe: '🔵 Azul Fresco Amaderado & Polivalente',
+          block: 3
+        };
+      }
+
+      if (has('sauvage', 'quiros')) {
+        return {
+          seasons: ['primavera', 'otono', 'invierno', 'verano'],
+          times: ['tarde', 'noche', 'manana'],
+          occasions: ['tardeo', 'noche_fiesta', 'diario'],
+          isFather: false,
+          vibe: '⚡ Especiado Fresco & Llamativo (Salir / Tardeo)',
+          block: 3
+        };
+      }
+
+      if (has('fierce', 'carvan nº 57', 'caravan 57')) {
+        return {
+          seasons: ['primavera', 'verano', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['tardeo', 'noche_fiesta', 'diario', 'oficina', 'deporte'],
+          isFather: false,
+          vibe: '✨ Aromático Magnético & Imán de Cumplidos',
+          block: 3
+        };
+      }
+
+      if (has('invictus', 'seoul', 'carvan nº 66', 'caravan 66', 'victory')) {
+        return {
+          seasons: ['primavera', 'verano', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['tardeo', 'noche_fiesta', 'diario', 'deporte'],
+          isFather: false,
+          vibe: '🏆 Fresco Marino Dulce & Energético (Tardeo / Deporte)',
+          block: 3
+        };
+      }
+
+      // 6. IMAGINATION / FIG / GREEN / NEROLI (Clean Spring-Summer-Mild Autumn)
+      if (has('sunrise at the red sand dunes intense')) {
+        return {
+          seasons: ['primavera', 'verano', 'otono'],
+          times: ['manana', 'tarde', 'noche'],
+          occasions: ['oficina', 'tardeo', 'noche_fiesta', 'diario', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '🌅 Cítrico Ámbar Envolvente (Templado / Tardeo / Oficina)',
+          block: 2
+        };
+      }
+
+      if (has('sunrise at the red sand dunes', 'imagination')) {
+        return {
+          seasons: ['verano', 'primavera', 'otono'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'tardeo', 'aire_libre_mar'],
+          isFather: false,
+          vibe: '☀️ Cítrico Jabonoso, Limpio & Luminoso',
+          block: 1
+        };
+      }
+
+      if (has('terra profonda', 'luce di toscana', 'philosykos', 'phylosykos', 'verdant')) {
+        const isVerdant = has('verdant');
+        return {
+          seasons: isVerdant ? ['verano', 'primavera'] : ['verano', 'primavera', 'otono'],
+          times: ['manana', 'tarde'],
+          occasions: isVerdant ? ['diario_casa', 'diario', 'deporte'] : ['diario_casa', 'diario', 'oficina', 'visita_padre', 'aire_libre_mar'],
+          isFather: !isVerdant,
+          vibe: '🌿 Higo Verde, Maderas Rubias & Calma Natural',
+          block: 1
+        };
+      }
+
+      if (has('green irish')) {
+        return {
+          seasons: ['primavera', 'otono'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'visita_padre', 'aire_libre_mar'],
+          isFather: true,
+          vibe: '☘️ Verde Elegante, Fresco y Aristocrático',
+          block: 2
+        };
+      }
+
+      if (has('citrus cedro')) {
+        return {
+          seasons: ['verano', 'primavera', 'otono'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'deporte'],
+          isFather: false,
+          vibe: '🍋 Cítrico Amaderado Limpio & Natural',
+          block: 1
+        };
+      }
+
+      if (has('my soul virent', 'virent', 'elegantly tokyo', 'run free', "fleur d'oranger", 'orange blossom')) {
+        return {
+          seasons: ['verano', 'primavera', 'otono'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'diario', 'oficina', 'visita_padre', 'deporte'],
+          isFather: true,
+          vibe: '🧼 Neroli Jabonoso, Flores Blancas & Pulcritud',
+          block: 1
+        };
+      }
+
+      // 7. PURE SUMMER / FRESH / AQUATIC / CITRUS (NEVER Invierno!)
+      if (has('turathi blue', 'tygar')) {
+        return {
+          seasons: ['verano', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: ['diario_casa', 'deporte', 'diario'],
+          isFather: false,
+          vibe: '🍊 Pomelo Fresco Ligero (Casa / Paseos Cortos / Calor)',
+          block: 1
+        };
+      }
+
+      if (has('acqua di gio', 'lisboa', 'lacura', 'acqua fresh', 'carvan nº 15', 'caravan 15', 'cool water', '1135', 'voyage', 'polo blue', 'carvan nº 18', 'caravan 18', 'dnkny', 'dkny', 'carvan nº 35', 'caravan 35', 'agua fresca', 'amalfi sunray', 'neroli portofino', 'waterlily', 'gypsy water', 'acqua della fontana', 'french riviera')) {
+        const occ = ['diario_casa', 'diario', 'deporte', 'aire_libre_mar'];
+        if (has('agua fresca', 'amalfi sunray', 'acqua della fontana', 'lisboa')) occ.push('oficina');
+        return {
+          seasons: ['verano', 'primavera'],
+          times: ['manana', 'tarde'],
+          occasions: occ,
+          isFather: has('agua fresca'),
+          vibe: '🌊 Fresco Acuático / Cítrico de Calor (Primavera y Verano)',
+          block: 1
+        };
+      }
+
+      // Safe fallback for any new unknown perfume
       return {
-        seasons: Array.from(new Set(seasons)),
-        times: Array.from(new Set(times)),
-        occasions: Array.from(new Set(occasions)),
-        isFather,
-        vibe,
-        block
+        seasons: ['primavera', 'otono'],
+        times: ['manana', 'tarde'],
+        occasions: ['diario', 'oficina'],
+        isFather: false,
+        vibe: '🧴 Versátil Diario / Entretiempo',
+        block: 2
       };
     }
 
@@ -1035,9 +1361,9 @@
       const seasonSelect = document.getElementById('seasonSelect');
       if (refTempForSeason >= 24) {
         seasonSelect.value = 'verano';
-      } else if (refTempForSeason >= 19) {
+      } else if (refTempForSeason >= 20) {
         seasonSelect.value = 'primavera';
-      } else if (refTempForSeason >= 15) {
+      } else if (refTempForSeason >= 16) {
         seasonSelect.value = 'otono';
       } else {
         seasonSelect.value = 'invierno';
@@ -1135,9 +1461,18 @@
         if (relaxedTime.length > filteredList.length) filteredList = relaxedTime;
       }
 
-      // 3. Final fallback if still empty
+      // 3. If still empty (e.g. strict "Imán de Cumplidos" or "Repetir Ya" toggles), relax toggles while ALWAYS keeping exact occasion + season
       if (filteredList.length === 0) {
-        filteredList = PERFUMES.filter(p => p.occasions.includes(occasion) || p.seasons.includes(season));
+        filteredList = PERFUMES.filter(p => {
+          if (occasion === 'visita_padre' ? !p.father : !p.occasions.includes(occasion)) return false;
+          if (!p.seasons.includes(season)) return false;
+          return true;
+        });
+      }
+
+      // 4. Last-resort safety fallback (keep exact season first so winter NEVER gets summer aquatics)
+      if (filteredList.length === 0) {
+        filteredList = PERFUMES.filter(p => p.seasons.includes(season));
       }
 
       document.getElementById('matchCount').textContent = filteredList.length;
@@ -1145,7 +1480,8 @@
       const occText = document.getElementById('occasionSelect').selectedOptions[0].text.split('(')[0];
       document.getElementById('filterSummaryText').textContent = occText.trim();
 
-      if (shouldPick) {
+      const currentStillMatches = currentSelection && filteredList.some(p => p.id === currentSelection.id);
+      if (shouldPick || !currentStillMatches) {
         pickRandom(false);
       } else if (currentSelection) {
         renderAlternatives(currentSelection);
@@ -1191,20 +1527,22 @@
 
     function getExplanationForOccasion(occasion, p) {
       switch(occasion) {
+        case 'diario_casa':
+          return `Perfecta para jornada laboral en casa y sacar a los perros. Cómoda, nada cargante y acorde al clima de hoy, reservando las fragancias de salir para otros planes.`;
         case 'visita_padre':
           return `Ideal para visitar a tu padre Raúl. Aroma de pulcritud absoluta, limpio, distinguido y respetuoso sin saturar la estancia.`;
         case 'oficina':
-          return `Perfecta para jornada laboral y oficina. Transmite imagen ejecutiva, pulcra, ordenada y de camisa limpia durante todo el día.`;
+          return `Perfecta para jornada laboral presencial y oficina. Transmite imagen ejecutiva, pulcra, ordenada y de camisa limpia durante todo el día.`;
         case 'diario':
-          return `Excelente para tu rutina diaria, compras o paseo matutino. Sensación súper agradable, fresca y versátil con excelente tolerancia.`;
+          return `Excelente para salir a la calle de diario, compras o mandados. Versátil, agradable y adaptada exactamente a la temperatura prevista.`;
         case 'tardeo':
-          return `Fantástica para tardeo, terraza con amigos o comida informal. Estela magnética y chispeante que proyecta de maravilla al aire libre.`;
+          return `Fantástica para tardeo, terraza con amigos o comida informal. Estela magnética y chispeante con gran presencia social.`;
         case 'noche_fiesta':
-          return `Ideal para salida nocturna, copas o cita especial. Notas profundas y atractivas que destacan en ambientes nocturnos.`;
+          return `Ideal para salida nocturna, copas o cita especial. Notas profundas, envolventes y atractivas que destacan de noche.`;
         case 'deporte':
-          return `Muy fresca, limpia y energizante para gimnasio o deporte. No se vuelve pesada con la sudoración ni con el calor.`;
+          return `Limpia, ligera y nada agobiante para gimnasio o deporte. Respira bien incluso en interiores calefactados o con movimiento.`;
         case 'aire_libre_mar':
-          return `Perfecta para paseo marítimo o espacios abiertos junto a la brisa marina. Potencia y frescor que brillan al aire libre.`;
+          return `Perfecta para paseo marítimo o espacios abiertos junto a la brisa marina. Aroma que rinde de maravilla al aire libre.`;
         default:
           return `${p.vibe}. Rendimiento y presencia óptima para la selección actual.`;
       }
@@ -1377,7 +1715,7 @@
     }
 
     function resetFilters() {
-      document.getElementById('occasionSelect').value = 'diario';
+      document.getElementById('occasionSelect').value = 'diario_casa';
       document.getElementById('onlyCompliments').checked = false;
       document.getElementById('onlyRepeat').checked = false;
       autoDetectConditions();
